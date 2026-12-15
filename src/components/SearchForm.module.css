@@ -1,0 +1,47 @@
+.form {
+  display: flex;
+  flex-wrap: wrap; /* 좁아지면 다음 줄로 */
+  align-items: flex-start;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: 600;
+  color: var(--c-muted);
+  font-size: 13px;
+}
+
+.range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto; /* 버튼을 오른쪽 끝으로 */
+  align-self: flex-end;
+}
+
+@media (max-width: 768px) {
+  .field {
+    flex: 1 1 100%;
+  }
+  .range :global(.input) {
+    flex: 1;
+  }
+  .actions {
+    width: 100%;
+  }
+  .actions :global(.btn) {
+    flex: 1;
+  }
+}

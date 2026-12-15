@@ -1,0 +1,45 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.sectionTitle {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+/* 정의 목록(dt/dd)을 2열 그리드로: 라벨 | 값 */
+.dl {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px 12px;
+  margin: 0;
+}
+
+.dl dt {
+  color: var(--c-muted);
+}
+
+.dl dd {
+  margin: 0;
+}
+
+.totals {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-border);
+}
+
+.totals dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

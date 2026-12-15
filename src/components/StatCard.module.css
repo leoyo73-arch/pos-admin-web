@@ -1,0 +1,15 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  color: var(--c-muted);
+  font-weight: 600;
+}
+
+.value {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,169 @@
+/*
+ * 전역 스타일. RN 과 다른 점:
+ *  - 웹의 flex 기본 방향은 row (RN 은 column)
+ *  - 스타일이 부모에서 자식으로 상속됨 (color, font 등)
+ *  - 단위: px / rem / % / vh 등을 직접 씀
+ */
+:root {
+  --c-bg: #f5f6f8;
+  --c-surface: #ffffff;
+  --c-border: #e3e6ea;
+  --c-text: #1f2328;
+  --c-muted: #6b7280;
+  --c-primary: #0b5fbf;
+  --c-primary-weak: #e8f1fc;
+  --c-danger: #c62828;
+  --c-success: #1b7f4b;
+  --c-warn: #a15c00;
+  --radius: 8px;
+  --sidebar-w: 220px;
+  --header-h: 56px;
+
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* 너비 계산에 padding·border 포함 (웹 레이아웃의 기본 세팅) */
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+a {
+  color: var(--c-primary);
+  text-decoration: none;
+}
+
+/* ===== 공통 UI 클래스 ===== */
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #f0f2f5;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #0a52a6;
+}
+
+.input,
+.select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+  min-width: 0;
+}
+.input:focus,
+.select:focus {
+  outline: 2px solid var(--c-primary-weak);
+  border-color: var(--c-primary);
+}
+
+.field-error {
+  color: var(--c-danger);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge-APPROVED {
+  background: #e6f4ec;
+  color: var(--c-success);
+}
+.badge-CANCELED {
+  background: #fdecec;
+  color: var(--c-danger);
+}
+.badge-PARTIAL_REFUND {
+  background: #fff4e0;
+  color: var(--c-warn);
+}
+
+/* 표: 업무 화면의 기본 */
+.table-wrap {
+  overflow-x: auto; /* 좁은 화면에서는 표만 가로 스크롤 */
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--c-border);
+  text-align: left;
+}
+.table th {
+  background: #f8f9fb;
+  color: var(--c-muted);
+  font-weight: 600;
+}
+.table td.num,
+.table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.table tbody tr:hover {
+  background: #fafbfc;
+  cursor: pointer;
+}
+
+.muted {
+  color: var(--c-muted);
+}
+
+.state-box {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--c-muted);
+}

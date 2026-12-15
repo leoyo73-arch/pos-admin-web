@@ -1,0 +1,12 @@
+.pager {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.pager :global(.btn) {
+  min-width: 36px;
+  padding: 0 10px;
+}
