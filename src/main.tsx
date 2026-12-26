@@ -7,9 +7,8 @@ import { router } from '@/router'
 import './index.css'
 
 /**
- * 앱 진입점. IBK BOX 의 src/main/App.js 에서
- *   <Provider store={store}><PersistGate>…</PersistGate></Provider>
- * 로 감싸던 것처럼, 여기서는 Provider 들로 앱 전체를 감쌉니다.
+ * 앱 진입점. Provider 들로 앱 전체를 감쌉니다.
+ * (React Native 앱에서 <Provider store={store}><PersistGate>…</PersistGate></Provider> 로 감싸던 것과 같은 역할)
  *   QueryClientProvider → 서버 데이터 캐시
  *   AuthProvider        → 로그인 세션
  *   RouterProvider      → URL 에 맞는 화면

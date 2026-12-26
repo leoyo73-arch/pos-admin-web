@@ -6,8 +6,8 @@ import { AuthContext, type AuthState } from './context'
 const NAME_KEY = 'pos-admin.userName'
 
 /**
- * 로그인 세션 상태. IBK BOX 에서 Redux + redux-persist(AsyncStorage) 로 하던 일을
- * 여기서는 Context + localStorage 로 가볍게 처리합니다. (4일차에 Redux Toolkit/Zustand 로 바꿔 보는 연습 추천)
+ * 로그인 세션 상태. 전역 상태가 토큰과 사용자 이름뿐이라 Redux 대신 Context + localStorage 로 가볍게 처리합니다.
+ * (서버 데이터는 React Query 가 맡으므로 전역 상태가 작음. 규모가 커지면 Redux Toolkit 이나 Zustand 로 교체)
  * 웹은 새로고침하면 메모리 상태가 모두 사라지므로, 토큰을 localStorage 에서 다시 읽어 복원합니다.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {

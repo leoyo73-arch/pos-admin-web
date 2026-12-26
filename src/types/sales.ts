@@ -49,7 +49,7 @@ export interface SalesSummary {
   byMethod: Record<PaymentMethod, number>
 }
 
-// IBK BOX 의 axios.js 처럼 에러를 한 가지 모양으로 통일
+// 서버·네트워크 에러를 한 가지 모양으로 통일 (화면에서는 status, message 만 보면 됨)
 export interface ApiError {
   status: number
   message: string

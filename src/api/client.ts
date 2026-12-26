@@ -7,8 +7,8 @@ export const TOKEN_KEY = 'pos-admin.token'
 
 /**
  * 공통 axios 인스턴스.
- * IBK BOX 의 Axios(url, params) 함수와 같은 역할을 인스턴스 + 인터셉터로 나눈 형태입니다.
- *  - 요청 인터셉터: 토큰 헤더 자동 첨부 (RN에서는 Redux에 둔 토큰을 매번 넘겼다면, 웹은 보통 여기서 처리)
+ * 모든 API 호출이 이 인스턴스를 거치므로, 공통 처리를 인터셉터 한곳에 모읍니다.
+ *  - 요청 인터셉터: 토큰 헤더 자동 첨부 (화면마다 토큰을 넘기지 않아도 됨)
  *  - 응답 인터셉터: 에러를 { status, message } 하나의 모양으로 통일
  */
 export const api = axios.create({
@@ -18,7 +18,7 @@ export const api = axios.create({
 })
 
 api.interceptors.request.use((config) => {
-  // 웹은 AsyncStorage 대신 localStorage(동기 API) 를 씁니다
+  // 데모라 localStorage 에 저장. 실서비스라면 refresh token 은 HttpOnly 쿠키, access token 은 메모리에 둠
   const token = localStorage.getItem(TOKEN_KEY)
   if (token) config.headers.Authorization = `Bearer ${token}`
   return config
